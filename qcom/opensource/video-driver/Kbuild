@@ -1,1 +1,7 @@
+# Sun uses msm_video (matches target.bzl and Android.mk); legacy video is
+# not valid for CONFIG_MSM_VIDC_SUN.
+ifeq ($(CONFIG_MSM_VIDC_SUN), y)
+obj-m := msm_video/
+else
 obj-m := msm_video/ video/
+endif
