@@ -32,8 +32,14 @@ WLAN_CHIPSET := qca_cld3
 LOCAL_DEV_NAME := $(patsubst .%,%,\
 	$(lastword $(strip $(subst /, ,$(M)))))
 
+# Direct Kbuild hides the kernel config from this outer make, so load the
+# generated auto.conf to resolve the product bools (CONFIG_TARGET_PRODUCT_*).
+-include $(OUT_DIR)/include/config/auto.conf
+
 ifneq ($(filter qcacld-3.0,$(LOCAL_DEV_NAME)),)
-ifneq ($(filter annibale warsaw,$(TARGET_PRODUCT)),)
+ifneq ($(filter y,$(CONFIG_TARGET_PRODUCT_ANNIBALE) $(CONFIG_TARGET_PRODUCT_WARSAW)),)
+WLAN_VARIANT := kiwi_v2
+else ifneq ($(filter annibale warsaw,$(TARGET_PRODUCT) $(subst _, ,$(TARGET_PRODUCT))),)
 WLAN_VARIANT := kiwi_v2
 else
 WLAN_VARIANT := peach_v2
