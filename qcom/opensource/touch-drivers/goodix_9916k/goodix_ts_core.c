@@ -4285,13 +4285,7 @@ upgrade:
 #ifdef TOUCH_THP_SUPPORT
 	ts_info("enable thp");
 	hardware_operation.enable_touch_raw = goodix_htc_enable;
-#ifdef GOODIX_9916K_PROJECT_ANNIBALE
-	/* uwu: default to coordinate mode when THP HAL is unavailable;
-	 * enable_touch_raw=1 makes the driver discard coordinate packets. */
-	goodix_core_data->enable_touch_raw = 0;
-#else
 	goodix_core_data->enable_touch_raw = 1;
-#endif
 #ifdef TOUCH_DUMP_TIC_SUPPORT
 	goodix_core_data->dump_type = DUMP_OFF;
 #endif //TOUCH_DUMP_TIC_SUPPORT
